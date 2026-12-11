@@ -1,1 +1,205 @@
-<h1>hello-web v2</h1>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CI/CD Pipeline Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 720px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        p.subtitle {
+            color: #94a3b8;
+            font-size: 1.05rem;
+            margin-bottom: 36px;
+            line-height: 1.6;
+        }
+        .pipeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .step {
+            flex: 1;
+            min-width: 100px;
+        }
+        .step-icon {
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+        }
+        .step-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+        .step-desc {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+        .arrow {
+            color: #475569;
+            font-weight: bold;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        .info-card {
+            background: rgba(15, 23, 42, 0.4);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .info-label {
+            font-size: 0.75rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+        .info-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+        .footer {
+            font-size: 0.8rem;
+            color: #475569;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="badge">
+            <span class="dot"></span>
+            DEPLOYMENT SUCCESSFUL
+        </div>
+        <h1>Jenkins + Kubernetes CI/CD</h1>
+        <p class="subtitle">
+            GitHub 코드 변경 감지부터 Podman 이미지 빌드, 사설 레지스트리 저장,<br>
+            쿠버네티스 클러스터 무중단 배포까지 성공적으로 완료되었습니다.
+        </p>
+
+        <div class="pipeline">
+            <div class="step">
+                <div class="step-icon">📦</div>
+                <div class="step-title">GitHub</div>
+                <div class="step-desc">Poll SCM 감지</div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="step">
+                <div class="step-icon">⚙️</div>
+                <div class="step-title">Jenkins</div>
+                <div class="step-desc">파이프라인 실행</div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="step">
+                <div class="step-icon">🦭</div>
+                <div class="step-title">Podman</div>
+                <div class="step-desc">사설 레지스트리 Push</div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="step">
+                <div class="step-icon">☸️</div>
+                <div class="step-title">Kubernetes</div>
+                <div class="step-desc">Pod 자동 배포</div>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-label">Current Version</div>
+                <div class="info-value" id="version">v1.0.0</div>
+            </div>
+            <div class="info-card">
+                <div class="info-label">Container Runtime</div>
+                <div class="info-value">Nginx 1.27 Alpine</div>
+            </div>
+            <div class="info-card">
+                <div class="info-label">Access Time</div>
+                <div class="info-value" id="clock">Loading...</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Automated CI/CD Infrastructure Test Environment
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').textContent = now.toLocaleTimeString('ko-KR');
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
